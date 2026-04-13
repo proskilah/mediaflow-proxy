@@ -1,110 +1,81 @@
----
-title: MediaFlow Proxy
-emoji: "\U0001F4FA"
-colorFrom: blue
-colorTo: purple
-sdk: docker
-pinned: false
-license: mit
----
+# MediaFlow Proxy - Self-Hosted Streaming Proxy
 
-# MediaFlow Proxy - Despliegue Gratuito en Hugging Face Spaces
+Un servidor proxy de streaming auto-alojado para usar con Stremio y servicios Debrid como Real-Debrid.
 
-Este proyecto te permite desplegar **MediaFlow Proxy** de forma totalmente gratuita en Hugging Face Spaces usando Docker.
+## Características
 
-## ¿Qué es MediaFlow Proxy?
+- **Proxy HTTP(S)** genérico para streams
+- **Proxy HLS/M3U8** con manipulación
+- **Proxy MPEG-DASH** con desencriptación DRM
+- **Integración con Real-Debrid** y AllDebrid
+- **Compatible con Stremio** y addons populares
+- **100% Gratuito** cuando se aloja en Render.com
 
-MediaFlow Proxy es un servidor proxy de alto rendimiento para streaming de medios que soporta:
-- HTTP(S) proxy genérico
-- HLS (M3U8) con manipulación
-- MPEG-DASH con desencriptación DRM en tiempo real
-- Integración con servicios Debrid (Real-Debrid, AllDebrid)
-- Compatibilidad con Stremio y sus addons
+## Despliegue Rápido
 
-## Instrucciones de Despliegue
+### Opción 1: Render.com (Recomendado - Más estable)
 
-### Paso 1: Crear cuenta en Hugging Face
-1. Ve a https://huggingface.co/ y regístrate (es gratis)
+1. Crea cuenta en [Render.com](https://render.com)
+2. Conecta tu cuenta de GitHub
+3. Crea un nuevo **Web Service** desde este repositorio
+4. Selecciona **Docker** como runtime
+5. Añade la variable de entorno:
+   - `API_PASSWORD` = `tu_contraseña_segura`
+6. ¡Despliega!
 
-### Paso 2: Subir este proyecto a GitHub
-1. Crea un repositorio nuevo en GitHub
-2. Sube todos los archivos de esta carpeta
+### Opción 2: Hugging Face Spaces
 
-### Paso 3: Crear Space en Hugging Face
-1. Ve a https://huggingface.co/new-space
-2. Configura:
-   - **Nombre**: Cualquier nombre (preferiblemente aleatorio para evitar bans)
-   - **SDK**: Docker
-   - **Template**: Blank
-   - **Visibility**: Public
+1. Crea un Space en [Hugging Face](https://huggingface.co/new-space)
+2. Selecciona **Docker** como SDK
+3. Sube los archivos: `Dockerfile`, `run.py`, `requirements.txt`
+4. Configura el secreto `API_PASSWORD` en Settings
 
-### Paso 4: Configurar el secreto API_PASSWORD
-1. Ve a la pestaña **Settings** de tu Space
-2. Busca la sección "Repository Secrets"
-3. Crea un nuevo secreto:
-   - **Nombre**: `API_PASSWORD`
-   - **Valor**: Tu contraseña segura (ej: `mi_contraseña_segura_123`)
+## Uso con Stremio
 
-### Paso 5: Subir los archivos
-1. Ve a la pestaña **Files** de tu Space
-2. Sube los siguientes archivos:
-   - `Dockerfile`
-   - `requirements.txt`
-   - `run.py`
-   - `README.md`
-
-### Paso 6: Obtener la URL pública
-1. Espera a que el Space se construya (puede tardar unos minutos)
-2. Una vez desplegado, usa la URL directa del Space como tu proxy
-
-## Uso con Stremio y Real-Debrid
-
-### Obtener la IP del proxy
-```
-https://tu-usuario-hf-mediaflow-proxy.hf.space/proxy/ip
-```
-
-### Configurar en addons compatibles
-Usa la URL del proxy en addons como:
+### Addons compatibles:
 - MediaFusion
 - MammaMia
 - AIOStreams
-- Otros addons que soporten MediaFlow Proxy
 
-### Ejemplo de uso
+### Configuración:
 ```
-URL del proxy: https://tu-usuario-hf-mediaflow-proxy.hf.space
-Contraseña API: tu_contraseña_configurada
+Proxy URL: https://tu-proxy.onrender.com
+API Password: tu_contraseña_configurada
 ```
 
-## Endpoints Principales
+## Endpoints
 
 | Endpoint | Descripción |
 |----------|-------------|
 | `/proxy/ip` | Obtiene la IP pública del proxy |
 | `/proxy/hls/manifest.m3u8` | Proxy para streams HLS |
-| `/proxy/stream` | Proxy para streams HTTP genéricos |
-| `/docs` | Documentación interactiva de la API |
+| `/proxy/stream` | Proxy para streams HTTP |
+| `/docs` | Documentación interactiva |
 
-## Actualizar el Proxy
+## Verificar que funciona
 
-Para actualizar a la última versión:
-1. Ve a los **Settings** de tu Space
-2. Haz clic en **"Factory Rebuild"**
+```bash
+# Ver la IP del proxy (debe ser diferente a tu IP real)
+curl "https://tu-proxy.onrender.com/proxy/ip?api_password=tu_contraseña"
+```
 
-## Solución de Problemas
+## Archivos incluidos
 
-### El Space no inicia
-- Verifica que el secreto `API_PASSWORD` esté configurado
-- Revisa los logs en la pestaña "Logs"
+```
+mediaflow-proxy/
+| - Dockerfile       # Configuración del contenedor
+| - run.py           # Punto de entrada
+| - requirements.txt # Dependencias Python
+| - README.md        # Este archivo
+| - render.yaml      # Configuración para Render.com
+```
 
-### Error de contraseña
-- Asegúrate de usar la misma contraseña en el addon de Stremio
+## Notas importantes
 
-### El Space se pausa
-- Los Spaces gratuitos se pausan después de inactividad
-- Haz una petición a la URL para reactivarlo
+- El plan gratuito de Render "duerme" después de 15 min de inactividad
+- La primera petición después de dormir tarda ~30 segundos
+- 750 horas gratis al mes (suficiente para uso personal)
 
 ---
 
-**Nota**: Este proyecto usa la librería oficial `mediaflow-proxy` de PyPI. Todo el crédito va a los desarrolladores originales: https://github.com/mhdzumair/mediaflow-proxy
+Basado en [mediaflow-proxy](https://github.com/mhdzumair/mediaflow-proxy) por mhdzumair
