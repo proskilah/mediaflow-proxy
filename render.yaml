@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: mediaflow-proxy
+    env: docker
+    plan: free
+    envVars:
+      - key: API_PASSWORD
+        value: stremio123
+      - key: PORT
+        value: 7860
